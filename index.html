@@ -216,7 +216,7 @@ const links=[
 ['Spotify','https://open.spotify.com/artist/05TfGnZmRm25y7USBcA49B'],
 ['TikTok','https://www.tiktok.com/@encore_____________']
 ];
-const ph=['clubred','lantern','booth','scream','dance','club','led','moog','modular'];
+const ph=['lantern','booth','scream','dance','club','led','moog','modular'];
 const g=document.getElementById('gal');
 g.innerHTML=ph.map(n=>`<img src="img/${n}.jpg" alt="ENCORE!!!" loading="lazy">`).join('');
 const step=d=>{const i=[...g.children];const c=g.scrollLeft+g.clientWidth/2;let k=i.findIndex(e=>e.offsetLeft+e.offsetWidth/2>=c-2);k=Math.max(0,Math.min(i.length-1,k+d));i[k].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
