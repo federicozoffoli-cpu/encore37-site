@@ -282,5 +282,7 @@ try{navigator.clipboard.writeText(M).then(ok,fb)}catch(_){fb()}};
 video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 video{pointer-events:none}
 </style>
+<style>.vw{background-size:cover;background-position:center}.vw>video{opacity:0;transition:opacity .35s}.vw>video.on{opacity:1}</style>
+<script>(function(){document.querySelectorAll('video').forEach(function(v){var p=document.createElement('div');p.className='vw';v.parentNode.insertBefore(p,v);p.appendChild(v);if(v.poster)p.style.backgroundImage='url("'+v.getAttribute('poster')+'")';v.removeAttribute('poster');v.controls=false;v.addEventListener('playing',function(){v.classList.add('on')});if(!v.paused&&v.readyState>2)v.classList.add('on')})})();</script>
 </body>
 </html>

@@ -227,5 +227,7 @@ const cb=document.getElementById('copybio');
 cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('short').textContent.trim());cb.textContent='Copied ✓'}catch(e){cb.textContent='Select the text to copy'}setTimeout(()=>cb.textContent='Copy short bio',2500)});
 }
 </script>
-<!--/email_off--></body>
+<!--/email_off--><style>.vw{background-size:cover;background-position:center}.vw>video{opacity:0;transition:opacity .35s}.vw>video.on{opacity:1}</style>
+<script>(function(){document.querySelectorAll('video').forEach(function(v){var p=document.createElement('div');p.className='vw';v.parentNode.insertBefore(p,v);p.appendChild(v);if(v.poster)p.style.backgroundImage='url("'+v.getAttribute('poster')+'")';v.removeAttribute('poster');v.controls=false;v.addEventListener('playing',function(){v.classList.add('on')});if(!v.paused&&v.readyState>2)v.classList.add('on')})})();</script>
+</body>
 </html>
