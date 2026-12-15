@@ -124,6 +124,38 @@ h1{margin:0;font-weight:900;font-stretch:118%;font-size:clamp(44px,17vw,120px);l
 </section>
 
 <style>
+.floor{background:var(--ink);color:var(--paper);padding:28px 0 30px;border-top:6px solid var(--red)}
+.floor .wrap{padding:0 18px}
+.floor .lbl{color:var(--red)}
+.floor h2{font-weight:900;font-stretch:118%;font-size:clamp(40px,12vw,64px);line-height:.9;margin:4px 0 6px;color:var(--paper)}
+.floor .sub{margin:0 0 16px;font-weight:700;font-size:15px;opacity:.75}
+.reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 4px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:none;margin:0;width:min(62vw,300px);scroll-snap-align:center;position:relative}
+.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}
+.reel figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);color:var(--paper);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px}
+</style>
+<section class="floor" aria-label="Live in clubs">
+ <div class="wrap">
+  <div class="lbl" style="display:flex;align-items:center;gap:10px"><svg style="width:24px;height:21px;fill:var(--red)" aria-hidden="true"><use href="#enc"/></svg>LIVE</div>
+  <h2>ON THE FLOOR</h2>
+  <p class="sub">Clubs, rooftops and late nights in Rome.</p>
+ </div>
+ <div class="reel" id="reel">
+  <figure><video src="v/roma.mp4" poster="v/roma.jpg" muted loop playsinline preload="none"></video><figcaption>Rooftop · Roma</figcaption></figure>
+  <figure><video src="v/red.mp4" poster="v/red.jpg" muted loop playsinline preload="none"></video><figcaption>Peak time</figcaption></figure>
+  <figure><video src="v/lasers.mp4" poster="v/lasers.jpg" muted loop playsinline preload="none"></video><figcaption>Behind the decks</figcaption></figure>
+  <figure><video src="v/floor.mp4" poster="v/floor.jpg" muted loop playsinline preload="none"></video><figcaption>From the booth</figcaption></figure>
+ </div>
+</section>
+<script>
+(function(){var vs=document.querySelectorAll('#reel video');
+if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.autoplay=true;v.play&&v.play().catch(function(){})});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.4});
+vs.forEach(function(v){io.observe(v)})})();
+</script>
+
+<style>
 .date{background:var(--red);padding:28px 18px 30px;position:relative;overflow:hidden}
 .date .px2{position:absolute;right:0;top:0;display:grid;grid-template-columns:repeat(4,20px)}.date .px2 i{width:20px;height:20px}.date .px2 i.b{background:var(--blue)}
 .date .lbl{color:var(--paper)}
@@ -184,7 +216,7 @@ const links=[
 ['Spotify','https://open.spotify.com/artist/05TfGnZmRm25y7USBcA49B'],
 ['TikTok','https://www.tiktok.com/@encore_____________']
 ];
-const ph=['booth','moog','scream','led','dance','club','jean','cable','modular'];
+const ph=['clubred','lantern','booth','scream','dance','club','led','moog','modular'];
 const g=document.getElementById('gal');
 g.innerHTML=ph.map(n=>`<img src="img/${n}.jpg" alt="ENCORE!!!" loading="lazy">`).join('');
 const step=d=>{const i=[...g.children];const c=g.scrollLeft+g.clientWidth/2;let k=i.findIndex(e=>e.offsetLeft+e.offsetWidth/2>=c-2);k=Math.max(0,Math.min(i.length-1,k+d));i[k].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
