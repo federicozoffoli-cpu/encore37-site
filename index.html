@@ -117,7 +117,7 @@ h1{margin:0;font-weight:900;font-stretch:118%;font-size:clamp(44px,17vw,120px);l
  <div class="wrap">
   <div class="lbl" style="display:flex;align-items:center;gap:10px"><svg style="width:24px;height:21px;fill:var(--paper)" aria-hidden="true"><use href="#enc"/></svg>LIVE</div>
   <h2>IN THE BOOTH</h2>
-  <video src="v/set.mp4" poster="v/set.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <video disablepictureinpicture disableremoteplayback src="v/set.mp4" poster="v/set.jpg" autoplay muted loop playsinline preload="metadata"></video>
  </div>
  <div class="gal" id="gal" tabindex="0" aria-label="Photos"></div>
  <div class="nav"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div>
@@ -142,10 +142,10 @@ h1{margin:0;font-weight:900;font-stretch:118%;font-size:clamp(44px,17vw,120px);l
   <p class="sub">Clubs, rooftops and late nights.</p>
  </div>
  <div class="reel" id="reel">
-  <figure><video src="v/roma.mp4" poster="v/roma.jpg" muted loop playsinline preload="none"></video></figure>
-  <figure><video src="v/red.mp4" poster="v/red.jpg" muted loop playsinline preload="none"></video></figure>
-  <figure><video src="v/lasers.mp4" poster="v/lasers.jpg" muted loop playsinline preload="none"></video></figure>
-  <figure><video src="v/floor.mp4" poster="v/floor.jpg" muted loop playsinline preload="none"></video></figure>
+  <figure><video disablepictureinpicture disableremoteplayback src="v/roma.mp4" poster="v/roma.jpg" muted loop playsinline preload="none"></video></figure>
+  <figure><video disablepictureinpicture disableremoteplayback src="v/red.mp4" poster="v/red.jpg" muted loop playsinline preload="none"></video></figure>
+  <figure><video disablepictureinpicture disableremoteplayback src="v/lasers.mp4" poster="v/lasers.jpg" muted loop playsinline preload="none"></video></figure>
+  <figure><video disablepictureinpicture disableremoteplayback src="v/floor.mp4" poster="v/floor.jpg" muted loop playsinline preload="none"></video></figure>
  </div>
 </section>
 <script>
@@ -192,7 +192,7 @@ vs.forEach(function(v){io.observe(v)})})();
 <style>
 .ledv{display:block;width:100%;max-height:300px;object-fit:cover;background:#000}
 </style>
-<video class="ledv" src="v/led.mp4" poster="v/led.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ENCORE!!! LED sign"></video>
+<video disablepictureinpicture disableremoteplayback class="ledv" src="v/led.mp4" poster="v/led.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ENCORE!!! LED sign"></video>
 
 <style>
 footer{background:var(--ink);color:var(--paper);padding:24px 18px 32px}
@@ -216,7 +216,7 @@ const links=[
 ['Spotify','https://open.spotify.com/artist/05TfGnZmRm25y7USBcA49B'],
 ['TikTok','https://www.tiktok.com/@encore_____________']
 ];
-const ph=['lantern','booth','scream','dance','club','led','moog','modular'];
+const ph=['lantern','booth','scream','dance','club','moog','modular'];
 const g=document.getElementById('gal');
 g.innerHTML=ph.map(n=>`<img src="img/${n}.jpg" alt="ENCORE!!!" loading="lazy">`).join('');
 const step=d=>{const i=[...g.children];const c=g.scrollLeft+g.clientWidth/2;let k=i.findIndex(e=>e.offsetLeft+e.offsetWidth/2>=c-2);k=Math.max(0,Math.min(i.length-1,k+d));i[k].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
@@ -274,5 +274,9 @@ function fb(){var t=document.createElement('textarea');t.value=M;document.body.a
 try{navigator.clipboard.writeText(M).then(ok,fb)}catch(_){fb()}};
 })();
 </script>
-<!--/email_off--></body>
+<!--/email_off--><style>
+video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
+video{pointer-events:none}
+</style>
+</body>
 </html>
