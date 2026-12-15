@@ -228,6 +228,6 @@ cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(do
 }
 </script>
 <!--/email_off--><style>.vw{background-size:cover;background-position:center}.vw>video{opacity:0;transition:opacity .35s}.vw>video.on{opacity:1}</style>
-<script>(function(){document.querySelectorAll('video').forEach(function(v){var p=document.createElement('div');p.className='vw';v.parentNode.insertBefore(p,v);p.appendChild(v);if(v.poster)p.style.backgroundImage='url("'+v.getAttribute('poster')+'")';v.removeAttribute('poster');v.controls=false;v.addEventListener('playing',function(){v.classList.add('on')});if(!v.paused&&v.readyState>2)v.classList.add('on')})})();</script>
+<script>(function(){document.querySelectorAll('video').forEach(function(v){var p=document.createElement('div');p.className='vw';v.parentNode.insertBefore(p,v);p.appendChild(v);if(v.poster)p.style.backgroundImage='url("'+v.getAttribute('poster')+'")';v.removeAttribute('poster');v.controls=false;v.addEventListener('playing',function(){v.classList.add('on')});['pause','waiting','stalled','emptied','suspend'].forEach(function(e){v.addEventListener(e,function(){if(v.paused||e!=='suspend')v.classList.remove('on')})});v.addEventListener('timeupdate',function(){if(!v.paused)v.classList.add('on')});if(!v.paused&&v.readyState>2)v.classList.add('on')})})();</script>
 </body>
 </html>
