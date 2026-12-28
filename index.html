@@ -167,6 +167,12 @@ vs.forEach(function(v){io.observe(v)})})();
 .date .where{font-weight:900;font-stretch:112%;font-size:clamp(26px,7.5vw,38px);line-height:1;margin:0}
 .date .lu{font-weight:700;margin:12px 0 2px}
 .date .ad{font-weight:600;font-size:15px}
+.date ul.dl{list-style:none;margin:10px 0 0;padding:0}
+.date ul.dl li{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:14px 0;border-top:2px solid rgba(0,0,0,.25)}
+.date ul.dl li:last-child{border-bottom:2px solid rgba(0,0,0,.25)}
+.date ul.dl .when{font-size:clamp(30px,8.5vw,46px);margin:0}
+.date ul.dl .where{font-size:clamp(17px,4.8vw,24px);grid-column:1}
+.date ul.dl a.map{grid-column:2;grid-row:1/3;padding:10px 14px}
 .date .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.date a.map{display:inline-block;background:var(--ink);color:var(--paper);font-weight:800;padding:12px 18px}
 </style>
 <style>
@@ -185,11 +191,12 @@ vs.forEach(function(v){io.observe(v)})})();
 <section class="date" id="date">
  <div class="px2" aria-hidden="true"><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i></div>
  <div class="wrap">
-  <div class="lbl" style="display:flex;align-items:center;gap:10px"><svg style="width:24px;height:21px;fill:var(--ink)" aria-hidden="true"><use href="#enc"/></svg>NEXT DATE</div>
-  <div class="when">SUN 27.12</div>
-  <p class="where">THE SANCTUARY ECO RETREAT</p>
-  <div class="ad">Via delle Terme di Traiano 4A, Roma</div>
-  <div class="btns"><a class="map" href="https://www.instagram.com/thesanctuaryecoretreat/" target="_blank" rel="noopener">Event info ↗</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=The+Sanctuary+Eco+Retreat+Roma" target="_blank" rel="noopener">Maps ↗</a></div>
+  <div class="lbl" style="display:flex;align-items:center;gap:10px"><svg style="width:24px;height:21px;fill:var(--ink)" aria-hidden="true"><use href="#enc"/></svg>NEXT DATES</div>
+ <ul class="dl">
+  <li data-d="2027-01-03"><div class="when">SUN 03.01</div><p class="where">THE SANCTUARY ECO RETREAT</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=The+Sanctuary+Eco+Retreat+Roma" target="_blank" rel="noopener">Maps ↗</a></li>
+  <li data-d="2027-01-07"><div class="when">THU 07.01</div><p class="where">ARSENALE CENCI</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Arsenale+Cenci+Roma" target="_blank" rel="noopener">Maps ↗</a></li>
+  <li data-d="2027-01-22"><div class="when">FRI 22.01</div><p class="where">EX SAPONERIE</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ex+Saponerie+Roma" target="_blank" rel="noopener">Maps ↗</a></li>
+ </ul>
  </div>
 </section>
 
@@ -244,7 +251,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
  <a class="k" href="mailto:encore.pnrm@gmail.com">Booking<small>EMAIL ↗</small></a>
  <a href="https://on.soundcloud.com/KkAOvv1PXsdBBILDZP" target="_blank" rel="noopener">Listen<small>TRACKS ↗</small></a>
  <a class="b" href="ENCORE-press-kit.pdf" target="_blank" rel="noopener">Press<small>KIT ↗</small></a>
- <a href="#date">27.12<small>NEXT DATE</small></a>
+ <a href="#date" id="nd">03.01<small>NEXT DATE</small></a>
 </nav>
 <style>
 .sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;background:rgba(0,0,0,.55)}
@@ -284,5 +291,6 @@ video{pointer-events:none}
 </style>
 <style>.vw{background-size:cover;background-position:center}.vw>video{opacity:0;transition:opacity .35s}.vw>video.on{opacity:1}</style>
 <script>(function(){document.querySelectorAll('video').forEach(function(v){var p=document.createElement('div');p.className='vw';v.parentNode.insertBefore(p,v);p.appendChild(v);if(v.poster)p.style.backgroundImage='url("'+v.getAttribute('poster')+'")';v.removeAttribute('poster');v.controls=false;v.addEventListener('playing',function(){v.classList.add('on')});['pause','waiting','stalled','emptied','suspend'].forEach(function(e){v.addEventListener(e,function(){if(v.paused||e!=='suspend')v.classList.remove('on')})});v.addEventListener('timeupdate',function(){if(!v.paused)v.classList.add('on')});if(!v.paused&&v.readyState>2)v.classList.add('on')})})();</script>
+<script>(function(){var t=new Date();t.setHours(0,0,0,0);var left=[];document.querySelectorAll('#date li[data-d]').forEach(function(li){var p=li.dataset.d.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);if(d<t)li.remove();else left.push(li)});var nd=document.getElementById('nd');if(!left.length){document.getElementById('date').remove();if(nd)nd.remove()}else if(nd){nd.firstChild.nodeValue=left[0].querySelector('.when').textContent.split(' ')[1]}})();</script>
 </body>
 </html>
